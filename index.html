@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prosto z AI</title>
+<title>Prosto z AI · strony i asystenci AI dla firm z Lublina</title>
 <meta name="description" content="Strony internetowe i asystenci AI dla małych firm z Lublina. Marcin Kubaniak, Prosto z AI. Zadzwoń: 730 043 479 lub napisz: kubaniakm@gmail.com.">
 <meta property="og:title" content="Prosto z AI · Marcin Kubaniak, Lublin">
 <meta property="og:description" content="Strona, która działa na telefonie, i asystent AI, który odpowiada klientom, kiedy Ty pracujesz.">
@@ -19,6 +19,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect x='2' y='2' width='52' height='52' rx='14' fill='%232f4cff'/%3E%3Cpath d='M14 40 L30 24 M30 24 H20 M30 24 V34' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M46 6 L48.5 11.5 L54 14 L48.5 16.5 L46 22 L43.5 16.5 L38 14 L43.5 11.5 Z' fill='%23ffb020'/%3E%3C/svg%3E">
 <script>
 document.documentElement.classList.add("js");
+try{if(localStorage.getItem("pz-still")==="1")document.documentElement.classList.add("still")}catch(e){}
 </script>
 <link rel="preload" href="assets/fonts/bricolage-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,7 +32,7 @@ document.documentElement.classList.add("js");
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/plex-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/plex-mono-500-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/plex-mono-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-/* zapasowe fonty dopasowane szerokością do docelowych: brak przesunięć układu przy wczytaniu Google Fonts */
+/* zapasowe fonty dopasowane szerokością do fontów marki: brak przesunięć układu przy ich wczytaniu */
 @font-face{font-family:"Bricolage Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Arial");font-weight:800;size-adjust:80%}
 @font-face{font-family:"Bricolage Fallback";src:local("Arial");font-weight:500;size-adjust:84%}
 @font-face{font-family:"Plex Fallback";src:local("Arial");size-adjust:100.6%}
@@ -178,7 +179,6 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 
 /* ---------- sekcje ---------- */
 section{padding-block:72px;position:relative}
-main>section,main>.wrap,body>.wrap{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 .78rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
 .eyebrow::before{content:"";width:18px;height:2px;background:linear-gradient(90deg,var(--accent),var(--spark))}
 section h2{font-size:clamp(1.8rem,4vw,2.9rem);font-weight:800;margin-bottom:16px;max-width:22ch;line-height:1.08}
@@ -272,8 +272,7 @@ section h2{font-size:clamp(1.8rem,4vw,2.9rem);font-weight:800;margin-bottom:16px
 .n-chip{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--n-ink);border-radius:12px;padding:6px 10px;font-size:.72rem;box-shadow:0 8px 18px -10px rgba(0,0,0,.5);display:grid;line-height:1.25}
 .n-chip b{font:800 .95rem var(--display)}
 .n-widget{position:absolute;right:14px;bottom:50px;display:flex;align-items:center;gap:8px;background:var(--n-ink);color:#fff;font-size:.78rem;font-weight:600;padding:7px 14px 7px 7px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
-.n-widget span{display:none}
-.n-widget{padding:6px}
+.n-widget{display:none!important}
 .n-widget i{width:34px!important;height:34px!important;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 .75rem var(--display);font-style:normal;background:linear-gradient(135deg,var(--n-acc),var(--n-gold))}
 .n-hero{display:grid;gap:9px;align-content:start}
 .n-kick{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--n-acc);font-weight:600}
@@ -287,7 +286,7 @@ section h2{font-size:clamp(1.8rem,4vw,2.9rem);font-weight:800;margin-bottom:16px
 .n-price li::after{content:"";order:1;flex:1;border-bottom:1px dotted #c9b8a6}
 .n-price em{order:2;font-style:normal;font-weight:600}
 @container (min-width:700px){
-  .n-widget{padding:7px 14px 7px 7px}.n-widget span{display:inline}.n-widget i{width:26px!important;height:26px!important}
+  .n-widget{display:flex!important}.n-widget i{width:26px!important;height:26px!important}
   .n-top{padding:14px 24px}
   .n-hours{justify-content:flex-end;padding:10px 24px;font-size:.85rem}
   .n-body{grid-template-columns:1.05fr 1fr;gap:28px;padding:22px 24px;align-items:stretch}
@@ -362,13 +361,22 @@ footer a{color:inherit}
   .about{grid-template-columns:1fr;gap:28px}.avatar{max-width:150px;justify-self:start}
 }
 @media (max-width:640px){
+  .hero .cta .btn.primary{display:none}
   section{padding-block:56px}
   .top nav{gap:4px 16px;font-size:.95rem}
   .log{height:270px}
   .ba-frame{height:690px}
   .n-menu{display:none}
 }
+.still-btn{display:none;align-items:center;gap:6px;order:3;font:500 .78rem/1 var(--body);color:var(--muted);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer;transition:color .2s,border-color .2s}
+.still-btn svg{width:12px;height:12px;fill:currentColor}
+.js .still-btn{display:inline-flex}
+.still-btn:hover{color:var(--ink);border-color:var(--accent)}
+.still-btn[aria-pressed="true"] svg rect:last-child{display:none}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
+html.still .reveal{opacity:1!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){
+  .js .still-btn{display:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
@@ -391,6 +399,7 @@ footer a{color:inherit}
         </svg>
         Prosto z AI
       </a>
+      <button type="button" class="still-btn" id="still" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Wstrzymaj animacje</span></button>
       <nav aria-label="Menu"><a href="#uslugi">Usługi</a><a href="#przed-i-po">Przed i po</a><a href="#jak">Jak pracuję</a><a href="#o-mnie">O mnie</a><a href="#kontakt">Kontakt</a></nav>
     </header>
 
@@ -414,7 +423,7 @@ footer a{color:inherit}
           <div class="bar"><span class="av" aria-hidden="true">P</span><span>Asystent salonu „Przykład”<em><i></i>odpowiada o każdej porze</em></span><small>przykład</small></div>
           <div class="log" id="log" aria-live="polite">
             <div class="msg c">Ile kosztuje strzyżenie męskie?</div>
-            <div class="msg b">Dzień dobry! Strzyżenie męskie kosztuje 60 zł, z myciem 70 zł. Mam wolny termin jutro o 15:00. Czy mam go zarezerwować?</div>
+            <div class="msg b">Dzień dobry! Strzyżenie męskie kosztuje 60 zł, z myciem 70 zł. Czy mam zapisać prośbę o wizytę?</div>
           </div>
           <div class="input" aria-hidden="true"><span class="t" id="typed">Napisz wiadomość…</span><span class="send" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         </div>
@@ -439,7 +448,7 @@ footer a{color:inherit}
           <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></span>
           <h3>Strona internetowa</h3>
           <p>Prosta, szybka strona, która dobrze wygląda na telefonie.</p>
-          <ul><li>Twój numer telefonu i adres zawsze na wierzchu</li><li>Cennik, godziny otwarcia i dojazd</li><li>Widoczność w Google i Mapach Google</li></ul>
+          <ul><li>Twój numer telefonu i adres zawsze na wierzchu</li><li>Cennik, godziny otwarcia i dojazd</li><li>Pomogę uzupełnić wizytówkę firmy w Google</li></ul>
           <span class="price">od 990 zł</span>
         </article>
         <article class="svc reveal" style="--d:.12s">
@@ -491,7 +500,7 @@ footer a{color:inherit}
               <div class="n-hero">
                 <span class="n-kick">Strzyżenie · Koloryzacja · Stylizacja</span>
                 <h3>Nowa fryzura bez dzwonienia i czekania</h3>
-                <p>Ceny, godziny i wolne terminy od razu na ekranie. Masz pytanie? Napisz do asystenta.</p>
+                <p>Ceny i godziny od razu na ekranie. Masz pytanie? Napisz do asystenta.</p>
                 <div class="n-cta"><span class="n-btn">Umów wizytę</span><span class="n-btn g">Zobacz cennik</span></div>
                 <ul class="n-price"><li>Strzyżenie męskie <em>60 zł</em></li><li>Strzyżenie z myciem <em>70 zł</em></li></ul>
               </div>
@@ -583,7 +592,8 @@ footer a{color:inherit}
 (function(){
 "use strict";
 var RM=matchMedia("(prefers-reduced-motion: reduce)");
-var reduce=function(){return RM.matches};
+var HT=document.documentElement;
+var reduce=function(){return RM.matches||HT.classList.contains("still")};
 
 /* ---------- scroll reveal ---------- */
 var rev=document.querySelectorAll(".reveal");
@@ -615,9 +625,9 @@ rg.addEventListener("input",setBA);setBA();
 
 /* ---------- czat ---------- */
 var A=[
- ["Ile kosztuje strzyżenie męskie?","Dzień dobry! Strzyżenie męskie kosztuje 60 zł, z myciem 70 zł. Mam wolny termin jutro o 15:00. Czy mam go zarezerwować?"],
- ["Czy jesteście otwarci w sobotę?","Tak, w soboty pracujemy od 9:00 do 14:00. Najwięcej wolnych miejsc jest rano. Czy mam zarezerwować wizytę?"],
- ["Chcę się umówić na jutro","Jasne! Jutro mam wolne: 11:30, 15:00 i 17:30. Proszę podać godzinę i imię, a przekażę rezerwację do salonu."]
+ ["Ile kosztuje strzyżenie męskie?","Dzień dobry! Strzyżenie męskie kosztuje 60 zł, z myciem 70 zł. Czy mam zapisać prośbę o wizytę?"],
+ ["Czy jesteście otwarci w sobotę?","Tak, w soboty pracujemy od 9:00 do 14:00. Czy mam zapisać prośbę o wizytę?"],
+ ["Chcę się umówić na jutro","Jasne! Zapiszę Twoje imię i preferowaną godzinę, a salon potwierdzi termin. Na którą godzinę?"]
 ];
 var log=document.getElementById("log"),typed=document.getElementById("typed"),send=document.getElementById("send"),qs=document.getElementById("qs");
 var run=0,auto=true,chatVisible=true;
@@ -653,10 +663,20 @@ qs.addEventListener("click",function(e){
   if(reduce()){log.innerHTML="";var c=bubble("c");c.textContent=A[k][0];var d=bubble("b");d.textContent=A[k][1];return}
   log.innerHTML="";exchange(k,id,true).catch(function(){});
 });
-if(!reduce()){
-  if("IntersectionObserver" in window){new IntersectionObserver(function(es){chatVisible=es[0].isIntersecting}).observe(log)}
-  setTimeout(function(){if(!auto)return;var id=++run;log.innerHTML="";loop(id)},2000);
-}
+if("IntersectionObserver" in window){new IntersectionObserver(function(es){chatVisible=es[0].isIntersecting}).observe(log)}
+function startAuto(delay){setTimeout(function(){if(!auto||reduce())return;var id=++run;log.innerHTML="";loop(id)},delay)}
+function chatStill(){run++;typed.classList.remove("typing","caret");typed.textContent="Napisz wiadomość…";
+  var k=+(qs.querySelector('[aria-pressed="true"]')||{dataset:{q:0}}).dataset.q;log.innerHTML="";var c=bubble("c");c.textContent=A[k][0];var d=bubble("b");d.textContent=A[k][1]}
+if(!reduce())startAuto(2000);
+var startMesh=function(){};
+
+/* ---------- przycisk "Wstrzymaj animacje" (WCAG 2.2.2) ---------- */
+var sb=document.getElementById("still");
+function setStill(v,save){HT.classList.toggle("still",v);sb.setAttribute("aria-pressed",v?"true":"false");sb.lastChild.textContent=v?"Wznów animacje":"Wstrzymaj animacje";
+  if(save)try{localStorage.setItem("pz-still",v?"1":"0")}catch(e){}
+  if(v){rev.forEach(function(e){e.classList.add("in")});chatStill()}else{if(auto)startAuto(300);startMesh()}}
+if(HT.classList.contains("still"))setStill(true,false);
+sb.addEventListener("click",function(){setStill(!HT.classList.contains("still"),true)});
 
 /* ---------- animowane tło hero (lekki canvas) ---------- */
 var cv=document.getElementById("mesh");
@@ -672,6 +692,7 @@ if(cv&&cv.getContext&&"ResizeObserver" in window){
       var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba("+c+","+al+")");g.addColorStop(1,"rgba("+c+",0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}};
   var frame=function(t){raf=0;if(!on||document.hidden||reduce())return;if(t-last>40){last=t;draw(t)}raf=requestAnimationFrame(frame)};
   var start=function(){if(!raf&&on&&!document.hidden&&!reduce())raf=requestAnimationFrame(frame)};
+  startMesh=function(){if(ctx)start()};
   var init=function(){ctx=cv.getContext("2d",{willReadFrequently:true,alpha:false});theme();
     /* rozmiar z ResizeObserver: bez wymuszania przeliczenia układu */
     var first=true;new ResizeObserver(function(es){var r=es[0].contentRect;size(r.width,r.height);draw(last||4000);if(first){first=false;cv.classList.add("on");start()}}).observe(hero);
