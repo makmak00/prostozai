@@ -369,7 +369,7 @@ footer a{color:inherit}
 .still-btn svg{width:12px;height:12px;fill:currentColor}
 .js .still-btn{display:inline-flex}
 .still-btn:hover{color:var(--ink);border-color:var(--accent)}
-.still-btn[aria-pressed="true"] svg rect:last-child{display:none}
+html.still .still-btn svg rect:last-child{display:none}
 html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
 html.still .reveal{opacity:1!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){
@@ -396,7 +396,7 @@ html.still .reveal{opacity:1!important;transform:none!important}
         </svg>
         Prosto z AI
       </a>
-      <button type="button" class="still-btn" id="still" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Wstrzymaj animacje</span></button>
+      <button type="button" class="still-btn" id="still"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Wstrzymaj animacje</span></button>
       <nav aria-label="Menu"><a href="#uslugi">Usługi</a><a href="#przed-i-po">Przed i po</a><a href="#jak">Jak pracuję</a><a href="#o-mnie">O mnie</a><a href="#kontakt">Kontakt</a></nav>
     </header>
 
@@ -669,7 +669,7 @@ var startMesh=function(){};
 
 /* ---------- przycisk "Wstrzymaj animacje" (WCAG 2.2.2) ---------- */
 var sb=document.getElementById("still");
-function setStill(v,save){HT.classList.toggle("still",v);sb.setAttribute("aria-pressed",v?"true":"false");sb.lastChild.textContent=v?"Wznów animacje":"Wstrzymaj animacje";
+function setStill(v,save){HT.classList.toggle("still",v);sb.lastChild.textContent=v?"Wznów animacje":"Wstrzymaj animacje";
   if(save)try{localStorage.setItem("pz-still",v?"1":"0")}catch(e){}
   if(v){rev.forEach(function(e){e.classList.add("in")});chatStill()}else{if(auto)startAuto(300);startMesh()}}
 if(HT.classList.contains("still"))setStill(true,false);
