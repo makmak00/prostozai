@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prosto z AI</title>
+<meta name="description" content="Strony internetowe i asystenci AI dla małych firm z Lublina. Marcin Kubaniak, Prosto z AI. Zadzwoń: 730 043 479 lub napisz: kubaniakm@gmail.com.">
+<meta property="og:title" content="Prosto z AI · Marcin Kubaniak, Lublin">
+<meta property="og:description" content="Strona, która działa na telefonie, i asystent AI, który odpowiada klientom, kiedy Ty pracujesz.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:image" content="https://makmak00.github.io/prostozai/og-image.png">
+<meta property="og:url" content="https://makmak00.github.io/prostozai/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://makmak00.github.io/prostozai/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect x='2' y='2' width='52' height='52' rx='14' fill='%232f4cff'/%3E%3Cpath d='M14 40 L30 24 M30 24 H20 M30 24 V34' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M46 6 L48.5 11.5 L54 14 L48.5 16.5 L46 22 L43.5 16.5 L38 14 L43.5 11.5 Z' fill='%23ffb020'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: jedna kolumna, rytm "obietnica → dwie usługi → kroki → kto → kontakt", logo jako znak przewodni (strzałka-iskra) */
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#141a33; --muted:#5a6180;
+  --accent:#2f4cff; --spark:#ffb020; --line:#dfe3f0;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1224; --surface:#171c35; --ink:#eef0fa; --muted:#a3a9c6;
+  --accent:#7d90ff; --spark:#ffc24d; --line:#2a3152; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1224; --surface:#171c35; --ink:#eef0fa; --muted:#a3a9c6;
+  --accent:#7d90ff; --spark:#ffc24d; --line:#2a3152; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1040px;margin:0 auto}
+.draft{font:500 .75rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  padding-block:14px;border-bottom:1px dashed var(--line)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font:800 1.35rem/1 var(--display);letter-spacing:-.01em}
+.brand svg{width:44px;height:44px;flex:none}
+.top nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:500;color:var(--muted)}
+.top nav a{color:inherit;text-decoration:none}
+.top nav a:hover,.top nav a:focus-visible{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.02em}
+.hero{padding-block:48px 56px;display:grid;gap:26px}
+.hero h1{font-weight:800;font-size:clamp(2.1rem,5.6vw,4rem);line-height:1.04;max-width:18ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{max-width:58ch;color:var(--muted);font-size:1.15rem;margin:0}
+.who{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.who li{font:500 .85rem var(--mono);border:1px solid var(--line);background:var(--surface);padding:5px 12px;border-radius:999px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.btn.ghost{color:var(--accent)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--spark);outline-offset:3px}
+section{padding-block:48px;border-top:1px solid var(--line)}
+.eyebrow{font:500 .78rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+section h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;margin-bottom:28px;max-width:24ch}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:12px;align-content:start;min-width:0}
+.svc h3{font-size:1.45rem;font-weight:800}
+.svc p{margin:0;color:var(--muted)}
+.svc ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
+.price{font:500 .9rem var(--mono);color:var(--ink);background:color-mix(in srgb,var(--spark) 28%,transparent);justify-self:start;padding:4px 10px;border-radius:6px}
+.more{margin-top:18px;color:var(--muted);font-size:.95rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;gap:6px;min-width:0}
+.steps li::before{content:"0" counter(s);font:800 2.4rem/1 var(--display);color:var(--spark)}
+.steps b{font-family:var(--display);font-size:1.15rem}
+.steps span{color:var(--muted)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:center}
+.avatar{max-width:260px;width:100%;justify-self:center}
+.avatar svg{width:100%;height:auto;display:block}
+.about p{margin:0 0 12px;max-width:60ch}
+.contact{background:var(--ink);color:var(--bg);border-radius:18px;padding:36px;display:grid;gap:16px;margin-block:8px 32px}
+.contact h2{margin:0;color:var(--bg)}
+.contact p{margin:0;opacity:.85}
+.contact .lines{display:flex;gap:12px;flex-wrap:wrap}
+.contact a.tel,.contact .mail{font:600 1.1rem var(--body);color:var(--ink);background:var(--spark);padding:12px 20px;border-radius:999px;text-decoration:none}
+.contact .mail{background:transparent;color:var(--bg);border:2px solid var(--bg);padding:10px 18px;font-weight:600}
+.contact .mail:hover{background:color-mix(in srgb,var(--bg) 12%,transparent)}
+.demo{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.demo h3{font-size:1.35rem;font-weight:800;margin-bottom:8px}
+.demo p{margin:0 0 14px;color:var(--muted)}
+.qs{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.qs button{font:500 .95rem var(--body);text-align:left;padding:9px 14px;border-radius:12px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.qs button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
+.qs button:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
+.phone{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:10px;min-width:0}
+.phone .bar{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);font-weight:600}
+.phone .bar i{width:10px;height:10px;border-radius:50%;background:#2fbf71;display:inline-block}
+.phone .bar small{font:500 .72rem var(--mono);color:var(--muted);margin-left:auto}
+.log{display:grid;gap:8px;min-height:180px;align-content:start}
+.msg{max-width:85%;padding:9px 13px;border-radius:16px;font-size:.95rem;line-height:1.45}
+.msg.c{justify-self:end;background:var(--accent);color:var(--bg);border-bottom-right-radius:4px}
+.msg.b{justify-self:start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.offer{margin-top:28px;border:2px dashed var(--spark);border-radius:14px;padding:18px 22px;display:grid;gap:4px}
+.offer b{font-family:var(--display);font-size:1.2rem}
+.offer span{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:.88rem;color:var(--muted);display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:640px){.demo{grid-template-columns:1fr}.about{grid-template-columns:1fr}.avatar{max-width:140px;justify-self:start}.contact{padding:24px}}
+@media (prefers-reduced-motion:no-preference){
+  .brand svg .spark{transform-origin:46px 14px;animation:tw 2.8s ease-in-out infinite}
+  @keyframes tw{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+}
+body{margin:0}
+img{max-width:100%}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 56 56" role="img" aria-label="Logo Prosto z AI">
+        <rect x="2" y="2" width="52" height="52" rx="14" fill="var(--accent)"/>
+        <path d="M14 40 L30 24 M30 24 H20 M30 24 V34" stroke="var(--bg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path class="spark" d="M46 6 L48.5 11.5 L54 14 L48.5 16.5 L46 22 L43.5 16.5 L38 14 L43.5 11.5 Z" fill="var(--spark)"/>
+      </svg>
+      Prosto z AI
+    </div>
+    <nav><a href="#uslugi">Usługi</a><a href="#jak">Jak pracuję</a><a href="#o-mnie">O mnie</a><a href="#kontakt">Kontakt</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>Twoja firma z Lublina <em>odpisuje klientom</em>, nawet kiedy Ty pracujesz.</h1>
+    <p>Robię strony internetowe i asystentów AI dla małych, lokalnych firm. Klient znajdzie Cię w Google, sprawdzi ceny na telefonie i od razu dostanie odpowiedź, bez dzwonienia w trakcie Twojej pracy.</p>
+    <ul class="who" aria-label="Dla kogo">
+      <li>salony fryzjerskie i kosmetyczne</li><li>warsztaty samochodowe</li><li>gabinety</li><li>sklepy i usługi lokalne</li>
+    </ul>
+    <div class="cta">
+      <a class="btn primary" href="tel:+48730043479">Zadzwoń: 730 043 479</a>
+      <a class="btn ghost" href="#uslugi">Zobacz usługi</a>
+    </div>
+  </div>
+
+  <section id="uslugi">
+    <div class="eyebrow">Usługi</div>
+    <h2>Dwie rzeczy, które robię najlepiej</h2>
+    <div class="services">
+      <div class="svc">
+        <h3>Strona internetowa</h3>
+        <p>Prosta, szybka strona, która dobrze wygląda na telefonie.</p>
+        <ul><li>Twój numer telefonu i adres zawsze na wierzchu</li><li>Cennik, godziny otwarcia i dojazd</li><li>Widoczność w Google i Mapach Google</li></ul>
+        <span class="price">od 990 zł</span>
+      </div>
+      <div class="svc">
+        <h3>Asystent AI na stronie</h3>
+        <p>Czat, który zna Twoją firmę i odpowiada klientom o każdej porze.</p>
+        <ul><li>Odpowiada na pytania o ceny i godziny</li><li>Zbiera dane do umówienia wizyty</li><li>Przekazuje Ci wiadomość, gdy sprawa wymaga Ciebie</li></ul>
+        <span class="price">od 690 zł</span>
+      </div>
+    </div>
+    <div class="demo" id="demo">
+      <div>
+        <h3>Zobacz, jak odpowiada asystent</h3>
+        <p>Przykładowa rozmowa dla wymyślonego salonu fryzjerskiego. Kliknij pytanie, które mógłby zadać Twój klient.</p>
+        <div class="qs" id="qs">
+          <button type="button" id="q0" data-q="0" aria-pressed="true">Ile kosztuje strzyżenie męskie?</button>
+          <button type="button" id="q1" data-q="1" aria-pressed="false">Czy jesteście otwarci w sobotę?</button>
+          <button type="button" id="q2" data-q="2" aria-pressed="false">Chcę się umówić na jutro</button>
+        </div>
+      </div>
+      <div class="phone" aria-live="polite">
+        <div class="bar"><i></i>Asystent salonu „Przykład”<small>przykład</small></div>
+        <div class="log" id="log">
+          <div class="msg c">Ile kosztuje strzyżenie męskie?</div>
+          <div class="msg b">Dzień dobry! Strzyżenie męskie kosztuje 60 zł, z myciem 70 zł. Mam wolny termin jutro o 15:00. Czy mam go zarezerwować?</div>
+        </div>
+      </div>
+    </div>
+    <div class="offer">
+      <b>Pierwsze 3 firmy z Lublina: 30% taniej za pakiet strona + asystent AI</b>
+      <span>W zamian proszę o szczerą opinię i zgodę na pokazanie efektu jako przykładu mojej pracy.</span>
+    </div>
+    <p class="more">Potrzebujesz czegoś innego, np. automatycznych przypomnień dla klientów? Zadzwoń, porozmawiamy.</p>
+  </section>
+
+  <section id="jak">
+    <div class="eyebrow">Jak pracuję</div>
+    <h2>Cztery kroki, bez niespodzianek</h2>
+    <ol class="steps">
+      <li><b>Rozmowa</b><span>Opowiadasz o firmie i o tym, o co najczęściej pytają klienci.</span></li>
+      <li><b>Plan i cena</b><span>Przed startem dostajesz prosty plan i cenę na piśmie.</span></li>
+      <li><b>Wdrożenie</b><span>Buduję i ustawiam wszystko za Ciebie. Ty tylko zatwierdzasz.</span></li>
+      <li><b>Opieka</b><span>Gdy trzeba coś zmienić, dzwonisz do mnie bezpośrednio.</span></li>
+    </ol>
+  </section>
+
+  <section id="o-mnie">
+    <div class="about">
+      <div class="avatar" aria-hidden="true">
+        <svg viewBox="0 0 56 56">
+          <rect x="2" y="2" width="52" height="52" rx="14" fill="var(--accent)"/>
+          <path d="M14 40 L30 24 M30 24 H20 M30 24 V34" stroke="var(--bg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M46 6 L48.5 11.5 L54 14 L48.5 16.5 L46 22 L43.5 16.5 L38 14 L43.5 11.5 Z" fill="var(--spark)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="eyebrow">O mnie</div>
+        <h2>Cześć, jestem Marcin Kubaniak</h2>
+        <p>Buduję strony i asystentów AI dla małych firm z Lublina i okolic. Rozmawiasz ze mną, a nie z agencją: ja planuję, ja buduję i ja odbieram telefon, gdy coś trzeba poprawić.</p>
+        <p>Tę stronę zrobiłem tymi samymi narzędziami, które ustawię w Twojej firmie.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="contact" id="kontakt">
+    <h2>Porozmawiajmy o Twojej firmie</h2>
+    <p>Zadzwoń albo napisz. Pierwsza rozmowa jest bezpłatna.</p>
+    <div class="lines">
+      <a class="tel" href="tel:+48730043479">Zadzwoń: 730 043 479</a>
+      <a class="mail" href="https://wa.me/48730043479" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="mail" href="sms:+48730043479">Wyślij SMS</a>
+      <a class="mail" href="mailto:kubaniakm@gmail.com">kubaniakm@gmail.com</a>
+    </div>
+  </div>
+<script>
+const A=[
+ ["Ile kosztuje strzyżenie męskie?","Dzień dobry! Strzyżenie męskie kosztuje 60 zł, z myciem 70 zł. Mam wolny termin jutro o 15:00. Czy mam go zarezerwować?"],
+ ["Czy jesteście otwarci w sobotę?","Tak, w soboty pracujemy od 9:00 do 14:00. Najwięcej wolnych miejsc jest rano. Czy mam zarezerwować wizytę?"],
+ ["Chcę się umówić na jutro","Jasne! Jutro mam wolne: 11:30, 15:00 i 17:30. Proszę podać godzinę i imię, a przekażę rezerwację do salonu."]
+];
+const log=document.getElementById("log");
+document.getElementById("qs").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#qs button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+  const [q,a]=A[b.dataset.q];
+  log.innerHTML='<div class="msg c"></div><div class="msg b">…</div>';
+  log.children[0].textContent=q;
+  setTimeout(()=>{log.children[1].textContent=a},matchMedia("(prefers-reduced-motion: reduce)").matches?0:700);
+});
+</script>
+
+  <footer>
+    <span>© 2026 Marcin Kubaniak · Prosto z AI · Lublin · NIP 7132890224</span>
+    <span>tel. <a href="tel:+48730043479" style="color:inherit">730 043 479</a> · <a href="mailto:kubaniakm@gmail.com" style="color:inherit">kubaniakm@gmail.com</a></span>
+  </footer>
+</div>
+</body>
+</html>
