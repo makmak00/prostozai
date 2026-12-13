@@ -98,9 +98,12 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
   color:var(--ink);background:var(--glass);border:1px solid var(--line);padding:8px 12px;border-radius:999px}
 .badge i{width:8px;height:8px;border-radius:50%;background:var(--spark);box-shadow:0 0 0 4px color-mix(in srgb,var(--spark) 32%,transparent)}
 .hero h1{font-weight:800;font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.02;max-width:16ch;letter-spacing:-.035em}
-.hero h1 .w{display:inline-block}
+.hero h1 .w{display:inline}
 .hero h1 em{font-style:normal}
-.hero h1 em .w{background:linear-gradient(100deg,var(--accent),var(--violet) 70%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+/* bez gradientu na tekście (background-clip:text): duży nagłówek był drogi w rasteryzacji i blokował wątek */
+/* podkreślenie jako tło słowa, nie pozycjonowany ::after (ten też kosztował TBT) */
+.hero h1 em .w{color:var(--accent);padding-bottom:.04em;background:linear-gradient(90deg,var(--spark),rgba(255,194,77,.25)) left bottom/100% .09em no-repeat}
+.hero h1 em .w+.w{color:var(--violet)}
 .hero .lead>p{max-width:54ch;color:var(--muted);font-size:1.15rem;margin:0}
 .who{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
 .who li{font:500 .82rem var(--mono);border:1px solid var(--line);background:var(--glass);padding:6px 12px;border-radius:999px}
@@ -162,12 +165,6 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 
 /* ---------- nagłówek słowo po słowie ---------- */
 @media (prefers-reduced-motion:no-preference){
-  .hero h1 .w{animation:wordIn .7s var(--ease) both;animation-delay:calc(var(--i) * 60ms)}
-  @keyframes wordIn{from{transform:translateY(.18em)}to{transform:none}}
-  .hero h1 em .w{position:relative}
-  .hero h1 em .w::after{content:"";position:absolute;left:0;right:0;bottom:-.02em;height:.09em;border-radius:99px;background:linear-gradient(90deg,var(--spark),color-mix(in srgb,var(--spark) 28%,transparent));
-    transform-origin:left;animation:uline .6s var(--ease) both;animation-delay:calc(var(--i) * 60ms + .55s)}
-  @keyframes uline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   .hero .who,.hero .cta,.hero .badge{animation:fadeUp .8s var(--ease) both}
   .hero .badge{animation-delay:0s}
   .hero .who{animation-delay:.7s}.hero .cta{animation-delay:.85s}
@@ -690,7 +687,7 @@ if(cv&&cv.getContext&&"ResizeObserver" in window){
   var draw=function(t){ctx.globalCompositeOperation="source-over";ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);var m=Math.max(W,H);
     for(var i=0;i<B.length;i++){var b=B[i],x=(b[0]+.16*Math.sin(t*b[4]+i*1.7))*W,y=(b[1]+.14*Math.cos(t*b[5]+i))*H,r=b[2]*m,c=cols[b[3]];
       var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba("+c+","+al+")");g.addColorStop(1,"rgba("+c+",0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}};
-  var frame=function(t){raf=0;if(!on||document.hidden||reduce())return;if(t-last>40){last=t;draw(t)}raf=requestAnimationFrame(frame)};
+  var frame=function(t){raf=0;if(!on||document.hidden||reduce())return;if(t-last>66){last=t;draw(t)}raf=requestAnimationFrame(frame)};
   var start=function(){if(!raf&&on&&!document.hidden&&!reduce())raf=requestAnimationFrame(frame)};
   startMesh=function(){if(ctx)start()};
   var init=function(){ctx=cv.getContext("2d",{willReadFrequently:true,alpha:false});theme();
