@@ -15,189 +15,534 @@
 <link rel="canonical" href="https://makmak00.github.io/prostozai/">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta name="theme-color" content="#17191e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Crect x='2' y='2' width='52' height='52' rx='14' fill='%232f4cff'/%3E%3Cpath d='M14 40 L30 24 M30 24 H20 M30 24 V34' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M46 6 L48.5 11.5 L54 14 L48.5 16.5 L46 22 L43.5 16.5 L38 14 L43.5 11.5 Z' fill='%23ffb020'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<script>
+document.documentElement.classList.add("js");
+</script>
+<link rel="preload" href="assets/fonts/bricolage-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Layout: jedna kolumna, rytm "obietnica → dwie usługi → kroki → kto → kontakt", logo jako znak przewodni (strzałka-iskra) */
+/* Prosto z AI · wersja "wow": żywe tło hero (canvas), czat piszący sam, scroll reveal, suwak "przed i po", pasek kontaktu na telefonie */
+/* fonty marki serwowane z repo (assets/fonts), bez zewnętrznych serwerów */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/bricolage-800-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/bricolage-800-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/plex-sans-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:400 600;font-display:swap;src:url(assets/fonts/plex-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/plex-mono-500-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/plex-mono-500-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* zapasowe fonty dopasowane szerokością do docelowych: brak przesunięć układu przy wczytaniu Google Fonts */
+@font-face{font-family:"Bricolage Fallback";src:local("Arial Bold"),local("Arial-BoldMT"),local("Arial");font-weight:800;size-adjust:80%}
+@font-face{font-family:"Bricolage Fallback";src:local("Arial");font-weight:500;size-adjust:84%}
+@font-face{font-family:"Plex Fallback";src:local("Arial");size-adjust:100.6%}
+@font-face{font-family:"Plex Mono Fallback";src:local("Consolas");size-adjust:109%}
 :root{
-  --bg:#f6f7fb; --surface:#ffffff; --ink:#141a33; --muted:#5a6180;
-  --accent:#2f4cff; --spark:#ffb020; --line:#dfe3f0;
-  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  /* grafitowy motyw domyślny (ciemny, ale nie czarny) */
+  --bg:#17191e; --surface:#21242b; --ink:#eceef3; --muted:#a3a8b5;
+  --accent:#8b9bff; --accent-strong:#3552ff; --spark:#ffc24d; --line:#30343d;
+  --violet:#b39bff; --cyan:#5fd6f0;
+  --m1:#3a55ff; --m2:#ff9d1f; --m3:#7b4dff; --m4:#16a3c4; --ma:.2;
+  --on-accent:#fff; --glass:rgba(33,36,43,.78); --shadow:0 18px 50px -18px rgba(0,0,0,.75);
+  --display:"Bricolage Grotesque", "Bricolage Fallback", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Plex Fallback", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", "Plex Mono Fallback", ui-monospace, Consolas, monospace;
+  --gut:max(16px,env(safe-area-inset-left,0px));
+  --ease:cubic-bezier(.2,.8,.2,1);
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0e1224; --surface:#171c35; --ink:#eef0fa; --muted:#a3a9c6;
-  --accent:#7d90ff; --spark:#ffc24d; --line:#2a3152; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0e1224; --surface:#171c35; --ink:#eef0fa; --muted:#a3a9c6;
-  --accent:#7d90ff; --spark:#ffc24d; --line:#2a3152; color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#141a33; --muted:#4f5677;
+  --accent:#2f4cff; --accent-strong:#2f4cff; --spark:#ffb020; --line:#dfe3f0;
+  --violet:#7b3fe4; --cyan:#00a6c8;
+  --m1:#2f4cff; --m2:#ffb020; --m3:#9b6bff; --m4:#38c6e8; --ma:.22;
+  --glass:rgba(255,255,255,.72); --shadow:0 18px 50px -18px rgba(20,26,51,.35); color-scheme:light}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1040px;margin:0 auto}
-.draft{font:500 .75rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-  padding-block:14px;border-bottom:1px dashed var(--line)}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;font:800 1.35rem/1 var(--display);letter-spacing:-.01em}
-.brand svg{width:44px;height:44px;flex:none}
-.top nav{display:flex;gap:20px;flex-wrap:wrap;font-weight:500;color:var(--muted)}
-.top nav a{color:inherit;text-decoration:none}
-.top nav a:hover,.top nav a:focus-visible{color:var(--accent)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body);overflow-x:hidden}
+img,svg{max-width:100%}
+.wrap{max-width:1120px;margin:0 auto;padding-left:var(--gut);padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px}
+.skip:focus{top:12px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--spark);outline-offset:3px;border-radius:6px}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.02em}
-.hero{padding-block:48px 56px;display:grid;gap:26px}
-.hero h1{font-weight:800;font-size:clamp(2.1rem,5.6vw,4rem);line-height:1.04;max-width:18ch}
-.hero h1 em{font-style:normal;color:var(--accent)}
-.hero p{max-width:58ch;color:var(--muted);font-size:1.15rem;margin:0}
+
+/* ---------- pasek postępu ---------- */
+.progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:40;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--accent),var(--violet),var(--spark));pointer-events:none}
+
+/* ---------- HERO ---------- */
+.hero-wrap{position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(60% 70% at 85% 20%,color-mix(in srgb,var(--m3) 22%,transparent),transparent 70%),
+    radial-gradient(55% 60% at 10% 90%,color-mix(in srgb,var(--m2) 18%,transparent),transparent 70%),
+    radial-gradient(70% 80% at 32% 10%,color-mix(in srgb,var(--m1) 20%,transparent),transparent 70%),
+    var(--bg)}
+#mesh{position:absolute;inset:0;width:100%;height:100%;z-index:-2;opacity:0;transition:opacity 1.2s ease}
+#mesh.on{opacity:1}
+.hero-wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;z-index:-1;pointer-events:none;background:linear-gradient(transparent,var(--bg))}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;padding-block:22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font:800 1.35rem/1 var(--display);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.brand svg{width:44px;height:44px;flex:none}
+.top nav{display:flex;gap:6px 20px;flex-wrap:wrap;font-weight:500}
+.top nav a{color:var(--muted);text-decoration:none;position:relative;padding-block:4px}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.top nav a:hover,.top nav a:focus-visible{color:var(--ink)}
+.top nav a:hover::after,.top nav a:focus-visible::after{transform:scaleX(1)}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-block:40px 88px}
+.hero .lead{display:grid;gap:24px;min-width:0}
+.badge{justify-self:start;display:inline-flex;align-items:center;gap:8px;font:500 .78rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink);background:var(--glass);border:1px solid var(--line);padding:8px 12px;border-radius:999px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--spark);box-shadow:0 0 0 4px color-mix(in srgb,var(--spark) 32%,transparent)}
+.hero h1{font-weight:800;font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.02;max-width:16ch;letter-spacing:-.035em}
+.hero h1 .w{display:inline-block}
+.hero h1 em{font-style:normal}
+.hero h1 em .w{background:linear-gradient(100deg,var(--accent),var(--violet) 70%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+.hero .lead>p{max-width:54ch;color:var(--muted);font-size:1.15rem;margin:0}
 .who{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
-.who li{font:500 .85rem var(--mono);border:1px solid var(--line);background:var(--surface);padding:5px 12px;border-radius:999px}
+.who li{font:500 .82rem var(--mono);border:1px solid var(--line);background:var(--glass);padding:6px 12px;border-radius:999px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
-.btn.primary{background:var(--accent);color:var(--bg)}
-.btn.ghost{color:var(--accent)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--spark);outline-offset:3px}
-section{padding-block:48px;border-top:1px solid var(--line)}
-.eyebrow{font:500 .78rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
-section h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;margin-bottom:28px;max-width:24ch}
-.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.svc{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;display:grid;gap:12px;align-content:start;min-width:0}
-.svc h3{font-size:1.45rem;font-weight:800}
-.svc p{margin:0;color:var(--muted)}
-.svc ul{margin:0;padding-left:1.1em;display:grid;gap:4px}
-.price{font:500 .9rem var(--mono);color:var(--ink);background:color-mix(in srgb,var(--spark) 28%,transparent);justify-self:start;padding:4px 10px;border-radius:6px}
-.more{margin-top:18px;color:var(--muted);font-size:.95rem}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;counter-reset:s}
-.steps li{counter-increment:s;display:grid;gap:6px;min-width:0}
-.steps li::before{content:"0" counter(s);font:800 2.4rem/1 var(--display);color:var(--spark)}
-.steps b{font-family:var(--display);font-size:1.15rem}
-.steps span{color:var(--muted)}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:center}
-.avatar{max-width:260px;width:100%;justify-self:center}
-.avatar svg{width:100%;height:auto;display:block}
-.about p{margin:0 0 12px;max-width:60ch}
-.contact{background:var(--ink);color:var(--bg);border-radius:18px;padding:36px;display:grid;gap:16px;margin-block:8px 32px}
-.contact h2{margin:0;color:var(--bg)}
-.contact p{margin:0;opacity:.85}
-.contact .lines{display:flex;gap:12px;flex-wrap:wrap}
-.contact a.tel,.contact .mail{font:600 1.1rem var(--body);color:var(--ink);background:var(--spark);padding:12px 20px;border-radius:999px;text-decoration:none}
-.contact .mail{background:transparent;color:var(--bg);border:2px solid var(--bg);padding:10px 18px;font-weight:600}
-.contact .mail:hover{background:color-mix(in srgb,var(--bg) 12%,transparent)}
-.demo{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
-.demo h3{font-size:1.35rem;font-weight:800;margin-bottom:8px}
-.demo p{margin:0 0 14px;color:var(--muted)}
-.qs{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-.qs button{font:500 .95rem var(--body);text-align:left;padding:9px 14px;border-radius:12px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
-.qs button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
-.qs button:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
-.phone{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:10px;min-width:0}
-.phone .bar{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line);font-weight:600}
-.phone .bar i{width:10px;height:10px;border-radius:50%;background:#2fbf71;display:inline-block}
-.phone .bar small{font:500 .72rem var(--mono);color:var(--muted);margin-left:auto}
-.log{display:grid;gap:8px;min-height:180px;align-content:start}
-.msg{max-width:85%;padding:9px 13px;border-radius:16px;font-size:.95rem;line-height:1.45}
-.msg.c{justify-self:end;background:var(--accent);color:var(--bg);border-bottom-right-radius:4px}
-.msg.b{justify-self:start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
-.offer{margin-top:28px;border:2px dashed var(--spark);border-radius:14px;padding:18px 22px;display:grid;gap:4px}
-.offer b{font-family:var(--display);font-size:1.2rem}
-.offer span{color:var(--muted)}
-footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:.88rem;color:var(--muted);display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between}
-@media (max-width:640px){.demo{grid-template-columns:1fr}.about{grid-template-columns:1fr}.avatar{max-width:140px;justify-self:start}.contact{padding:24px}}
+
+/* ---------- przyciski + mikrointerakcje ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font:600 1rem/1.2 var(--body);
+  text-decoration:none;border:2px solid var(--accent);overflow:hidden;cursor:pointer;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),background-color .25s,color .25s}
+.btn svg{width:18px;height:18px;flex:none}
+.btn.primary{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--on-accent);box-shadow:0 10px 26px -10px color-mix(in srgb,var(--accent) 80%,transparent)}
+.btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn.ghost{color:var(--accent);background:var(--glass)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px -12px color-mix(in srgb,var(--accent) 70%,transparent)}
+.btn.primary:hover::after{transform:translateX(120%)}
+.btn.ghost:hover{background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.08s}
+.btn:focus-visible{outline:3px solid var(--spark);outline-offset:3px;border-radius:999px}
+
+/* ---------- czat demo ---------- */
+.chat{display:grid;gap:14px;min-width:0}
+.chat .cap{margin:0;font-size:.9rem;color:var(--muted)}
+.chat .cap b{color:var(--ink);font-family:var(--display);font-size:1.05rem;display:block;margin-bottom:2px}
+.phone{position:relative;border:1.5px solid transparent;border-radius:26px;padding:14px;display:grid;gap:10px;min-width:0;
+  background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(140deg,var(--accent),var(--line) 40%,var(--line) 60%,var(--spark)) border-box;
+  box-shadow:var(--shadow)}
+.phone .bar{display:flex;align-items:center;gap:10px;padding:2px 4px 10px;border-bottom:1px solid var(--line);font-weight:600;font-size:.95rem}
+.phone .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--violet));color:#fff;font:800 .8rem var(--display);flex:none}
+.phone .bar span{display:grid;line-height:1.2;min-width:0}
+.phone .bar em{font:400 .75rem var(--body);font-style:normal;color:var(--muted);display:flex;align-items:center;gap:6px}
+.phone .bar em i{width:7px;height:7px;border-radius:50%;background:#2fbf71}
+.phone .bar small{font:500 .68rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink);background:color-mix(in srgb,var(--spark) 35%,transparent);padding:3px 8px;border-radius:6px;margin-left:auto}
+.log{position:relative;height:300px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden}
+.log::before{content:"";position:absolute;inset:0 0 auto 0;height:40px;z-index:1;pointer-events:none;background:linear-gradient(var(--surface),transparent)}
+.msg{max-width:86%;padding:9px 13px;border-radius:18px;font-size:.95rem;line-height:1.45;flex:none}
+.msg.c{align-self:flex-end;background:linear-gradient(135deg,var(--accent-strong),#6a3fe0);color:var(--on-accent);border-bottom-right-radius:5px}
+.msg.b{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg.pop{animation:pop .35s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.dots{display:inline-flex;gap:4px;padding:4px 2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite both}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.caret::after{content:"";display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;animation:car .8s steps(1) infinite}
+@keyframes car{50%{opacity:0}}
+.input{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 14px;font-size:.92rem;color:var(--muted);min-height:44px}
+.input .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.input .t.typing{color:var(--ink)}
+.input .send{width:32px;height:32px;border-radius:50%;background:var(--accent-strong);display:grid;place-items:center;flex:none;transition:transform .2s var(--ease)}
+.input .send.go{transform:scale(.85) rotate(-12deg)}
+.input .send svg{width:16px;height:16px}
+.qs-label{font:500 .75rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.qs{display:flex;flex-wrap:wrap;gap:8px}
+.qs button{font:500 .9rem/1.3 var(--body);text-align:left;padding:9px 14px;border-radius:14px;border:1.5px solid var(--accent);background:var(--glass);color:var(--accent);cursor:pointer;
+  transition:transform .2s var(--ease),background-color .2s,color .2s,box-shadow .2s}
+.qs button:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px var(--accent)}
+.qs button:active{transform:scale(.96)}
+.qs button[aria-pressed="true"]{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--on-accent)}
+
+/* ---------- nagłówek słowo po słowie ---------- */
 @media (prefers-reduced-motion:no-preference){
+  .hero h1 .w{animation:wordIn .7s var(--ease) both;animation-delay:calc(var(--i) * 60ms)}
+  @keyframes wordIn{from{transform:translateY(.18em)}to{transform:none}}
+  .hero h1 em .w{position:relative}
+  .hero h1 em .w::after{content:"";position:absolute;left:0;right:0;bottom:-.02em;height:.09em;border-radius:99px;background:linear-gradient(90deg,var(--spark),color-mix(in srgb,var(--spark) 28%,transparent));
+    transform-origin:left;animation:uline .6s var(--ease) both;animation-delay:calc(var(--i) * 60ms + .55s)}
+  @keyframes uline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .hero .who,.hero .cta,.hero .badge{animation:fadeUp .8s var(--ease) both}
+  .hero .badge{animation-delay:0s}
+  .hero .who{animation-delay:.7s}.hero .cta{animation-delay:.85s}
+  .hero .chat{animation:fadeUp 1s var(--ease) .5s both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   .brand svg .spark{transform-origin:46px 14px;animation:tw 2.8s ease-in-out infinite}
-  @keyframes tw{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+  @keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(20deg)}}
 }
-body{margin:0}
-img{max-width:100%}
+
+/* ---------- sekcje ---------- */
+section{padding-block:72px;position:relative}
+main>section,main>.wrap,body>.wrap{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 .78rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.eyebrow::before{content:"";width:18px;height:2px;background:linear-gradient(90deg,var(--accent),var(--spark))}
+section h2{font-size:clamp(1.8rem,4vw,2.9rem);font-weight:800;margin-bottom:16px;max-width:22ch;line-height:1.08}
+.sub{color:var(--muted);max-width:60ch;margin:0 0 32px}
+
+/* scroll reveal: ukrywa tylko, gdy działa JS */
+.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* usługi */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.svc{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:30px;display:grid;gap:14px;align-content:start;min-width:0;
+  transform-style:preserve-3d;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s,opacity .8s var(--ease);will-change:transform}
+.svc::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%)}
+.svc::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),var(--accent),color-mix(in srgb,var(--spark) 80%,transparent) 40%,transparent 70%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.svc:hover,.js .svc.in:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:transparent}
+.svc:hover::before,.svc:hover::after{opacity:1}
+.svc .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--accent),var(--violet));box-shadow:0 10px 24px -10px var(--accent)}
+.svc .ico svg{width:26px;height:26px}
+.svc:nth-child(2) .ico{background:linear-gradient(135deg,var(--violet),var(--spark))}
+.svc h3{font-size:1.5rem;font-weight:800}
+.svc p{margin:0;color:var(--muted)}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.svc li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start}
+.svc li::before{content:"";width:18px;height:18px;margin-top:4px;border-radius:50%;
+  background:color-mix(in srgb,var(--accent) 16%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' stroke='%238b9bff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.price{font:500 .95rem var(--mono);color:var(--ink);background:color-mix(in srgb,var(--spark) 32%,transparent);justify-self:start;padding:6px 12px;border-radius:8px}
+.more{margin-top:24px;color:var(--muted);font-size:.98rem}
+
+/* przed i po */
+.ba{margin:0;display:grid;gap:14px}
+.ba-frame{position:relative;height:550px;border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);--pos:50%;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#fff;container-type:inline-size}
+.ba-chrome{position:absolute;inset:0 0 auto 0;height:34px;z-index:4;display:flex;align-items:center;gap:6px;padding:0 12px;background:#e9ebf3;border-bottom:1px solid #d3d7e6;color:#5a6180;font:500 .72rem var(--mono)}
+.ba-chrome i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.ba-chrome i+i{background:#febc2e}.ba-chrome i+i+i{background:#28c840}
+.ba-chrome span{margin-left:10px;background:#fff;border-radius:6px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.site{position:absolute;inset:34px 0 0 0;overflow:hidden}
+.site.old{clip-path:inset(0 calc(100% - var(--pos)) 0 0);z-index:2}
+.ba-line{position:absolute;top:34px;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:#fff;z-index:3;box-shadow:0 0 0 1px rgba(20,26,51,.25),0 0 18px rgba(20,26,51,.35);pointer-events:none}
+.ba-knob{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:#2f4cff;display:grid;place-items:center;
+  box-shadow:0 8px 24px rgba(20,26,51,.35);transition:transform .2s var(--ease)}
+.ba-knob svg{width:26px;height:26px}
+.ba-frame input{position:absolute;inset:34px 0 0 0;width:100%;height:calc(100% - 34px);margin:0;opacity:0;cursor:ew-resize;z-index:5;-webkit-appearance:none;appearance:none;touch-action:pan-y}
+.ba-frame:hover .ba-knob{transform:scale(1.08)}
+.ba-frame input:active~.ba-line .ba-knob{transform:scale(.94)}
+.ba-frame input:focus-visible~.ba-line .ba-knob{outline:3px solid var(--spark);outline-offset:3px}
+.tag{position:absolute;bottom:14px;z-index:4;font:600 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:8px;pointer-events:none}
+.tag.l{left:12px;background:#141a33;color:#fff}.tag.r{right:12px;background:#2f4cff;color:#fff}
+.ba figcaption{font-size:.92rem;color:var(--muted)}
+.ba figcaption b{display:inline-block;font:600 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:color-mix(in srgb,var(--spark) 35%,transparent);padding:5px 8px;border-radius:6px;margin-right:6px}
+
+/* stara strona (celowo brzydka) */
+.old{background:#fffbd6 repeating-linear-gradient(45deg,transparent 0 14px,rgba(255,0,255,.05) 14px 28px);font-family:"Times New Roman",Times,serif;color:#222}
+.old .o-in{width:640px;padding:14px 16px}
+.o-head{background:linear-gradient(#00f,#80f);color:#ff0;text-align:center;font:bold 26px "Comic Sans MS","Comic Sans",cursive;padding:10px;border:4px ridge #c0c0c0;text-shadow:2px 2px 0 #f00}
+.o-run{background:#000;color:#0f0;font:14px "Courier New",monospace;white-space:nowrap;overflow:hidden;padding:3px 0;margin:6px 0}
+.o-run span{display:inline-block;padding-left:100%}
+.o-nav{margin:8px 0;font-size:13px;text-align:center}
+.o-nav u{color:#00e;margin:0 4px}
+.o-nav u:nth-child(3){color:#551a8b}
+.o-p{font-size:13px;text-align:justify;margin:8px 0;line-height:1.25}
+.o-p.c{text-align:center;color:#f00;font-size:20px;font-weight:bold;font-family:"Comic Sans MS",cursive}
+.o-box{border:3px double #f0f;background:#cff;padding:8px;font-size:12px;margin:8px 0}
+.o-box u{color:#00e}
+.o-tiny{font-size:9px;color:#999;text-align:right}
+.o-wip{margin-top:10px;text-align:center;font:bold 15px Arial,sans-serif;padding:8px;color:#000;background:repeating-linear-gradient(-45deg,#ffd400 0 16px,#111 16px 32px);text-shadow:0 0 4px #ffd400,0 0 4px #ffd400}
+@media (prefers-reduced-motion:no-preference){.o-run span{animation:run 12s linear infinite}@keyframes run{to{transform:translateX(-100%)}}}
+
+/* nowa strona: ciepły, elegancki salon fryzjerski */
+.new{--n-bg:#f8f2ea;--n-ink:#1f1a17;--n-mut:#6e6259;--n-acc:#b4583a;--n-gold:#c9a46a;--n-line:#eadfd2;
+  background:radial-gradient(70% 90% at 100% 0,#f3dccd,transparent 60%),var(--n-bg);color:var(--n-ink);font-family:var(--body);display:flex;flex-direction:column}
+.n-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--n-line)}
+.n-logo{display:flex;align-items:center;gap:9px;line-height:1.1}
+.n-logo svg{width:30px;height:30px;flex:none}
+.n-logo b{display:block;font:800 1rem var(--display);letter-spacing:-.02em}
+.n-logo small{display:block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--n-mut)}
+.n-call{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.8rem;padding:8px 13px;border-radius:999px;background:var(--n-ink);color:#fff;white-space:nowrap}
+.n-call svg{width:14px;height:14px}
+.n-hours{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:9px 16px;background:var(--n-ink);color:#f4ece3;font-size:.78rem}
+.n-hours .lbl{display:inline-flex;align-items:center;gap:6px;color:var(--n-gold);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.7rem}
+.n-hours .lbl svg{width:14px;height:14px}
+.n-hours b{font-weight:600;color:#fff}
+.n-body{flex:1;display:grid;gap:14px;padding:16px;min-height:0}
+.n-art{position:relative;height:150px;border-radius:120px 120px 18px 18px;overflow:hidden;
+  background:radial-gradient(80% 70% at 32% 20%,#f6c9a8,transparent 70%),linear-gradient(160deg,#d98c66,#9b4a30 70%,#6f3322)}
+.n-art svg{position:absolute;inset:0;width:100%;height:100%}
+.n-chip{position:absolute;left:10px;bottom:10px;background:#fff;color:var(--n-ink);border-radius:12px;padding:6px 10px;font-size:.72rem;box-shadow:0 8px 18px -10px rgba(0,0,0,.5);display:grid;line-height:1.25}
+.n-chip b{font:800 .95rem var(--display)}
+.n-widget{position:absolute;right:14px;bottom:50px;display:flex;align-items:center;gap:8px;background:var(--n-ink);color:#fff;font-size:.78rem;font-weight:600;padding:7px 14px 7px 7px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.n-widget span{display:none}
+.n-widget{padding:6px}
+.n-widget i{width:34px!important;height:34px!important;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 .75rem var(--display);font-style:normal;background:linear-gradient(135deg,var(--n-acc),var(--n-gold))}
+.n-hero{display:grid;gap:9px;align-content:start}
+.n-kick{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--n-acc);font-weight:600}
+.n-hero h3{font:800 1.45rem/1.05 var(--display);letter-spacing:-.03em;max-width:15ch;margin:0}
+.n-hero p{margin:0;font-size:.84rem;color:var(--n-mut);max-width:38ch}
+.n-cta{display:flex;gap:8px;flex-wrap:wrap}
+.n-btn{display:inline-flex;align-items:center;font-weight:600;font-size:.82rem;padding:9px 14px;border-radius:999px;background:var(--n-acc);color:#fff}
+.n-btn.g{background:transparent;color:var(--n-ink);border:1.5px solid var(--n-ink)}
+.n-price{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:5px;font-size:.82rem;max-width:300px}
+.n-price li{display:flex;align-items:baseline;gap:8px}
+.n-price li::after{content:"";order:1;flex:1;border-bottom:1px dotted #c9b8a6}
+.n-price em{order:2;font-style:normal;font-weight:600}
+@container (min-width:700px){
+  .n-widget{padding:7px 14px 7px 7px}.n-widget span{display:inline}.n-widget i{width:26px!important;height:26px!important}
+  .n-top{padding:14px 24px}
+  .n-hours{justify-content:flex-end;padding:10px 24px;font-size:.85rem}
+  .n-body{grid-template-columns:1.05fr 1fr;gap:28px;padding:22px 24px;align-items:stretch}
+  .n-hero{order:-1;align-content:center;gap:12px}
+  .n-hero h3{font-size:2.4rem}
+  .n-hero p{font-size:.95rem}
+  .n-art{height:auto;min-height:260px;border-radius:180px 180px 22px 22px}
+  .n-chip{left:16px;bottom:16px;font-size:.8rem;padding:9px 13px}
+  .n-chip b{font-size:1.1rem}
+}
+/* kroki */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;counter-reset:s;position:relative}
+.steps li{counter-increment:s;display:grid;gap:8px;align-content:start;min-width:0;padding:24px;border-radius:18px;background:var(--surface);border:1px solid var(--line);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),opacity .8s var(--ease)}
+.steps li:hover,.js .steps li.in:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.steps li::before{content:"0" counter(s);font:800 2.6rem/1 var(--display);letter-spacing:-.04em;
+  background:linear-gradient(135deg,var(--spark),color-mix(in srgb,var(--spark) 40%,var(--violet)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps b{font-family:var(--display);font-size:1.2rem}
+.steps span{color:var(--muted)}
+
+/* o mnie */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px;align-items:center}
+.avatar{position:relative;max-width:280px;width:100%;justify-self:center;aspect-ratio:1}
+.avatar::before{content:"";position:absolute;inset:-14%;border-radius:50%;z-index:-1;
+  background:conic-gradient(from 0deg,var(--accent),var(--violet),var(--spark),var(--cyan),var(--accent));filter:blur(40px);opacity:.45}
+.avatar svg{width:100%;height:auto;display:block}
+@media (prefers-reduced-motion:no-preference){
+  .avatar svg{animation:float 6s ease-in-out infinite}
+  .avatar::before{animation:spin 14s linear infinite}
+  @keyframes float{50%{transform:translateY(-10px) rotate(-2deg)}}
+  @keyframes spin{to{transform:rotate(1turn)}}
+}
+.about p{margin:0 0 12px;max-width:60ch}
+
+/* kontakt */
+.contact{position:relative;overflow:hidden;isolation:isolate;background:#101218;border:1px solid var(--line);color:#eef0fa;border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;gap:18px;margin-block:24px 40px}
+.contact::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-220px;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,rgba(47,76,255,.75),transparent 65%)}
+.contact::after{content:"";position:absolute;width:420px;height:420px;left:-160px;bottom:-240px;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,176,32,.45),transparent 65%)}
+.contact h2{margin:0;color:#fff;font-size:clamp(1.8rem,4.4vw,3.1rem);max-width:18ch}
+.contact p{margin:0;color:#c9cde4}
+.contact .hours{font-size:.95rem}
+.contact .hours b{color:#fff;font-weight:600}
+.contact .lines{display:flex;gap:12px;flex-wrap:wrap}
+.contact .btn{border-color:rgba(255,255,255,.85);color:#fff;background:transparent}
+.contact .btn:hover{background:rgba(255,255,255,.12);box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.contact .btn.tel{background:#ffb020;border-color:#ffb020;color:#141a33}
+.contact .btn.tel:hover{background:#ffc24d}
+.contact .btn.mail{overflow-wrap:anywhere}
+
+footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:.88rem;color:var(--muted);display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:inherit}
+
+/* pasek kontaktu na telefonie */
+.mbar{display:none}
+@media (max-width:720px){
+  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+    background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 18px -12px rgba(0,0,0,.35)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;font-weight:600;text-decoration:none;
+    transition:transform .15s var(--ease)}
+  .mbar a:active{transform:scale(.96)}
+  .mbar svg{width:20px;height:20px}
+  .mbar .call{background:var(--accent-strong);color:var(--on-accent)}
+  .mbar .wa{background:#0e7a3e;color:#fff}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:40px;padding-block:24px 64px}
+  .about{grid-template-columns:1fr;gap:28px}.avatar{max-width:150px;justify-self:start}
+}
+@media (max-width:640px){
+  section{padding-block:56px}
+  .top nav{gap:4px 16px;font-size:.95rem}
+  .log{height:270px}
+  .ba-frame{height:690px}
+  .n-menu{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#uslugi">Przejdź do treści</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
 
-<div class="wrap">
+<div class="hero-wrap" id="top">
+  <canvas id="mesh" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#top" aria-label="Prosto z AI, początek strony">
+        <svg viewBox="0 0 56 56" role="img" aria-label="Logo Prosto z AI">
+          <rect x="2" y="2" width="52" height="52" rx="14" fill="#2f4cff"/>
+          <path d="M14 40 L30 24 M30 24 H20 M30 24 V34" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path class="spark" d="M46 6 L48.5 11.5 L54 14 L48.5 16.5 L46 22 L43.5 16.5 L38 14 L43.5 11.5 Z" fill="#ffb020"/>
+        </svg>
+        Prosto z AI
+      </a>
+      <nav aria-label="Menu"><a href="#uslugi">Usługi</a><a href="#przed-i-po">Przed i po</a><a href="#jak">Jak pracuję</a><a href="#o-mnie">O mnie</a><a href="#kontakt">Kontakt</a></nav>
+    </header>
 
-  <header class="top">
-    <div class="brand">
-      <svg viewBox="0 0 56 56" role="img" aria-label="Logo Prosto z AI">
-        <rect x="2" y="2" width="52" height="52" rx="14" fill="var(--accent)"/>
-        <path d="M14 40 L30 24 M30 24 H20 M30 24 V34" stroke="var(--bg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-        <path class="spark" d="M46 6 L48.5 11.5 L54 14 L48.5 16.5 L46 22 L43.5 16.5 L38 14 L43.5 11.5 Z" fill="var(--spark)"/>
-      </svg>
-      Prosto z AI
-    </div>
-    <nav><a href="#uslugi">Usługi</a><a href="#jak">Jak pracuję</a><a href="#o-mnie">O mnie</a><a href="#kontakt">Kontakt</a></nav>
-  </header>
+    <div class="hero">
+      <div class="lead">
+        <span class="badge"><i></i>Lublin · strony i asystenci AI</span>
+        <h1><span class="w" style="--i:0">Twoja</span> <span class="w" style="--i:1">firma</span> <span class="w" style="--i:2">z</span> <span class="w" style="--i:3">Lublina</span> <em><span class="w" style="--i:4">odpisuje</span> <span class="w" style="--i:5">klientom</span></em>, <span class="w" style="--i:6">nawet</span> <span class="w" style="--i:7">kiedy</span> <span class="w" style="--i:8">Ty</span> <span class="w" style="--i:9">pracujesz.</span></h1>
+        <p>Robię strony internetowe i asystentów AI dla małych, lokalnych firm. Klient znajdzie Cię w Google, sprawdzi ceny na telefonie i od razu dostanie odpowiedź, bez dzwonienia w trakcie Twojej pracy.</p>
+        <ul class="who" aria-label="Dla kogo">
+          <li>salony fryzjerskie i kosmetyczne</li><li>warsztaty samochodowe</li><li>gabinety</li><li>sklepy i usługi lokalne</li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary" href="tel:+48730043479"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Zadzwoń: 730 043 479</a>
+          <a class="btn ghost" href="#uslugi">Zobacz usługi</a>
+        </div>
+      </div>
 
-  <div class="hero">
-    <h1>Twoja firma z Lublina <em>odpisuje klientom</em>, nawet kiedy Ty pracujesz.</h1>
-    <p>Robię strony internetowe i asystentów AI dla małych, lokalnych firm. Klient znajdzie Cię w Google, sprawdzi ceny na telefonie i od razu dostanie odpowiedź, bez dzwonienia w trakcie Twojej pracy.</p>
-    <ul class="who" aria-label="Dla kogo">
-      <li>salony fryzjerskie i kosmetyczne</li><li>warsztaty samochodowe</li><li>gabinety</li><li>sklepy i usługi lokalne</li>
-    </ul>
-    <div class="cta">
-      <a class="btn primary" href="tel:+48730043479">Zadzwoń: 730 043 479</a>
-      <a class="btn ghost" href="#uslugi">Zobacz usługi</a>
+      <div class="chat" id="demo">
+        <p class="cap"><b>Zobacz, jak odpowiada asystent</b>Przykładowa rozmowa dla wymyślonego salonu fryzjerskiego. Kliknij pytanie, które mógłby zadać Twój klient.</p>
+        <div class="phone">
+          <div class="bar"><span class="av" aria-hidden="true">P</span><span>Asystent salonu „Przykład”<em><i></i>odpowiada o każdej porze</em></span><small>przykład</small></div>
+          <div class="log" id="log" aria-live="polite">
+            <div class="msg c">Ile kosztuje strzyżenie męskie?</div>
+            <div class="msg b">Dzień dobry! Strzyżenie męskie kosztuje 60 zł, z myciem 70 zł. Mam wolny termin jutro o 15:00. Czy mam go zarezerwować?</div>
+          </div>
+          <div class="input" aria-hidden="true"><span class="t" id="typed">Napisz wiadomość…</span><span class="send" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+        <p class="qs-label" id="qs-label">Kliknij pytanie:</p>
+        <div class="qs" id="qs" role="group" aria-labelledby="qs-label">
+          <button type="button" data-q="0" aria-pressed="true">Ile kosztuje strzyżenie męskie?</button>
+          <button type="button" data-q="1" aria-pressed="false">Czy jesteście otwarci w sobotę?</button>
+          <button type="button" data-q="2" aria-pressed="false">Chcę się umówić na jutro</button>
+        </div>
+      </div>
     </div>
   </div>
+</div>
 
+<main>
   <section id="uslugi">
-    <div class="eyebrow">Usługi</div>
-    <h2>Dwie rzeczy, które robię najlepiej</h2>
-    <div class="services">
-      <div class="svc">
-        <h3>Strona internetowa</h3>
-        <p>Prosta, szybka strona, która dobrze wygląda na telefonie.</p>
-        <ul><li>Twój numer telefonu i adres zawsze na wierzchu</li><li>Cennik, godziny otwarcia i dojazd</li><li>Widoczność w Google i Mapach Google</li></ul>
-        <span class="price">od 990 zł</span>
+    <div class="wrap">
+      <div class="reveal"><div class="eyebrow">Usługi</div>
+      <h2>Dwie rzeczy, które robię najlepiej</h2></div>
+      <div class="services">
+        <article class="svc reveal">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></span>
+          <h3>Strona internetowa</h3>
+          <p>Prosta, szybka strona, która dobrze wygląda na telefonie.</p>
+          <ul><li>Twój numer telefonu i adres zawsze na wierzchu</li><li>Cennik, godziny otwarcia i dojazd</li><li>Widoczność w Google i Mapach Google</li></ul>
+          <span class="price">od 990 zł</span>
+        </article>
+        <article class="svc reveal" style="--d:.12s">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/><path d="M12 8.5l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="currentColor"/></svg></span>
+          <h3>Asystent AI na stronie</h3>
+          <p>Czat, który zna Twoją firmę i odpowiada klientom o każdej porze.</p>
+          <ul><li>Odpowiada na pytania o ceny i godziny</li><li>Zbiera dane do umówienia wizyty</li><li>Przekazuje Ci wiadomość, gdy sprawa wymaga Ciebie</li></ul>
+          <span class="price">od 690 zł</span>
+        </article>
       </div>
-      <div class="svc">
-        <h3>Asystent AI na stronie</h3>
-        <p>Czat, który zna Twoją firmę i odpowiada klientom o każdej porze.</p>
-        <ul><li>Odpowiada na pytania o ceny i godziny</li><li>Zbiera dane do umówienia wizyty</li><li>Przekazuje Ci wiadomość, gdy sprawa wymaga Ciebie</li></ul>
-        <span class="price">od 690 zł</span>
-      </div>
+      <p class="more reveal">Potrzebujesz czegoś innego, np. automatycznych przypomnień dla klientów? Zadzwoń, porozmawiamy.</p>
     </div>
-    <div class="demo" id="demo">
-      <div>
-        <h3>Zobacz, jak odpowiada asystent</h3>
-        <p>Przykładowa rozmowa dla wymyślonego salonu fryzjerskiego. Kliknij pytanie, które mógłby zadać Twój klient.</p>
-        <div class="qs" id="qs">
-          <button type="button" id="q0" data-q="0" aria-pressed="true">Ile kosztuje strzyżenie męskie?</button>
-          <button type="button" id="q1" data-q="1" aria-pressed="false">Czy jesteście otwarci w sobotę?</button>
-          <button type="button" id="q2" data-q="2" aria-pressed="false">Chcę się umówić na jutro</button>
+  </section>
+
+  <section id="przed-i-po">
+    <div class="wrap">
+      <div class="reveal"><div class="eyebrow">Przed i po</div>
+      <h2>Ta sama firma, dwie zupełnie inne strony</h2>
+      <p class="sub">Przesuń suwak i porównaj starą stronę wymyślonego salonu z nową, zbudowaną tak, jak buduję strony dla klientów: czytelnie, na telefon, z numerem i cenami na wierzchu.</p></div>
+      <figure class="ba reveal">
+        <div class="ba-frame" id="ba">
+          <div class="ba-chrome" aria-hidden="true"><i></i><i></i><i></i><span>salon-przyklad.example</span></div>
+          <div class="site new" aria-hidden="true">
+            <div class="n-top">
+              <span class="n-logo"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#1f1a17"/><g fill="none" stroke="#c9a46a" stroke-width="2.4" stroke-linecap="round"><circle cx="14" cy="28" r="4"/><circle cx="26" cy="28" r="4"/><path d="M16.5 25 L27 9 M23.5 25 L13 9"/></g></svg><span><b>Salon Przykład</b><small>fryzjer · Lublin</small></span></span>
+              <span class="n-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Zadzwoń</span>
+            </div>
+            <div class="n-hours"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Godziny otwarcia</span><span>Pn–Pt <b>9:00–19:00</b></span><span>Sob <b>9:00–14:00</b></span><span>Nd <b>nieczynne</b></span></div>
+            <div class="n-body">
+              <div class="n-art">
+                <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet">
+                  <g fill="none" stroke="#f7dcc4" stroke-width="2" stroke-linecap="round" opacity=".55">
+                    <path d="M-10 40 C30 10 60 70 100 40 S170 10 210 40"/><path d="M-10 56 C30 26 60 86 100 56 S170 26 210 56"/><path d="M-10 72 C30 42 60 102 100 72 S170 42 210 72"/>
+                  </g>
+                  <g transform="rotate(-14 100 110)">
+                    <polygon points="78,150 91,152 141,34" fill="#fffaf5"/>
+                    <polygon points="122,150 109,152 59,34" fill="#f1e4d6"/>
+                    <g fill="none" stroke="#fffaf5" stroke-width="8"><circle cx="72" cy="166" r="15"/><circle cx="128" cy="166" r="15"/></g>
+                    <circle cx="100" cy="112" r="5" fill="#c9a46a"/>
+                  </g>
+                  <g transform="translate(-112,-88) rotate(-24 150 150)">
+                    <rect x="118" y="138" width="74" height="12" rx="4" fill="#1f1a17"/>
+                    <line x1="121" y1="157" x2="189" y2="157" stroke="#1f1a17" stroke-width="15" stroke-dasharray="2.5 3"/>
+                  </g>
+                  <g fill="#ffe6a8"><path d="M40 100 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/><path d="M168 86 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z"/></g>
+                </svg>
+                <span class="n-chip">Strzyżenie męskie<b>60 zł</b></span>
+              </div>
+              <div class="n-hero">
+                <span class="n-kick">Strzyżenie · Koloryzacja · Stylizacja</span>
+                <h3>Nowa fryzura bez dzwonienia i czekania</h3>
+                <p>Ceny, godziny i wolne terminy od razu na ekranie. Masz pytanie? Napisz do asystenta.</p>
+                <div class="n-cta"><span class="n-btn">Umów wizytę</span><span class="n-btn g">Zobacz cennik</span></div>
+                <ul class="n-price"><li>Strzyżenie męskie <em>60 zł</em></li><li>Strzyżenie z myciem <em>70 zł</em></li></ul>
+              </div>
+            </div>
+            <div class="n-widget"><i>P</i><span>Zapytaj asystenta</span></div>
+          </div>
+          <div class="site old" aria-hidden="true">
+            <div class="o-in">
+              <div class="o-head">~*~ SALON FRYZJERSKI PRZYKŁAD ~*~</div>
+              <div class="o-run"><span>+++ WITAMY SERDECZNIE NA NASZEJ STRONIE INTERNETOWEJ +++ ZAPRASZAMY +++</span></div>
+              <div class="o-nav"><u>Strona główna</u> | <u>O nas</u> | <u>Galeria</u> | <u>Księga gości</u> | <u>Kontakt</u></div>
+              <p class="o-p c">Witamy!!!</p>
+              <p class="o-p">Nasz salon oferuje szeroki zakres usług fryzjerskich dla pań, panów i dzieci. Serdecznie zapraszamy do skorzystania z naszej oferty. Pracujemy z pasją i zaangażowaniem, a każdy klient jest dla nas najważniejszy. Zapraszamy do odwiedzenia naszego salonu oraz do zapoznania się z naszą ofertą, którą znajdą Państwo w zakładce cennik.</p>
+              <div class="o-box">Aby zobaczyć cennik <u>kliknij TUTAJ</u> i pobierz plik PDF. Godziny otwarcia w zakładce <u>Kontakt</u>.</div>
+              <p class="o-p">Strona najlepiej wyświetla się w rozdzielczości 1024x768.</p>
+              <div class="o-wip">STRONA W BUDOWIE</div>
+              <p class="o-tiny">tel. w zakładce kontakt</p>
+            </div>
+          </div>
+          <span class="tag l" aria-hidden="true">Przed</span><span class="tag r" aria-hidden="true">Po</span>
+          <input type="range" id="ba-range" min="0" max="100" value="50" step="1" aria-label="Porównanie stron: w lewo nowa strona, w prawo stara strona" aria-valuetext="50% starej strony">
+          <div class="ba-line" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
         </div>
-      </div>
-      <div class="phone" aria-live="polite">
-        <div class="bar"><i></i>Asystent salonu „Przykład”<small>przykład</small></div>
-        <div class="log" id="log">
-          <div class="msg c">Ile kosztuje strzyżenie męskie?</div>
-          <div class="msg b">Dzień dobry! Strzyżenie męskie kosztuje 60 zł, z myciem 70 zł. Mam wolny termin jutro o 15:00. Czy mam go zarezerwować?</div>
-        </div>
-      </div>
+        <figcaption><b>Przykład poglądowy</b>Wymyślony salon „Przykład”. Obie wersje zbudowane w HTML i CSS na potrzeby tej strony. Po lewej stara strona: drobny tekst, cennik w pliku PDF, brak numeru na wierzchu i układ, który nie mieści się na telefonie. Po prawej nowa: przycisk „Zadzwoń”, cennik, godziny i asystent od razu widoczne.</figcaption>
+      </figure>
     </div>
-    <p class="more">Potrzebujesz czegoś innego, np. automatycznych przypomnień dla klientów? Zadzwoń, porozmawiamy.</p>
   </section>
 
   <section id="jak">
-    <div class="eyebrow">Jak pracuję</div>
-    <h2>Cztery kroki, bez niespodzianek</h2>
-    <ol class="steps">
-      <li><b>Rozmowa</b><span>Opowiadasz o firmie i o tym, o co najczęściej pytają klienci.</span></li>
-      <li><b>Plan i cena</b><span>Przed startem dostajesz prosty plan i cenę na piśmie.</span></li>
-      <li><b>Wdrożenie</b><span>Buduję i ustawiam wszystko za Ciebie. Ty tylko zatwierdzasz.</span></li>
-      <li><b>Opieka</b><span>Gdy trzeba coś zmienić, dzwonisz do mnie bezpośrednio.</span></li>
-    </ol>
+    <div class="wrap">
+      <div class="reveal"><div class="eyebrow">Jak pracuję</div>
+      <h2>Cztery kroki, bez niespodzianek</h2></div>
+      <ol class="steps">
+        <li class="reveal"><b>Rozmowa</b><span>Opowiadasz o firmie i o tym, o co najczęściej pytają klienci.</span></li>
+        <li class="reveal" style="--d:.1s"><b>Plan i cena</b><span>Przed startem dostajesz prosty plan i cenę na piśmie.</span></li>
+        <li class="reveal" style="--d:.2s"><b>Wdrożenie</b><span>Buduję i ustawiam wszystko za Ciebie. Ty tylko zatwierdzasz.</span></li>
+        <li class="reveal" style="--d:.3s"><b>Opieka</b><span>Gdy trzeba coś zmienić, dzwonisz do mnie bezpośrednio.</span></li>
+      </ol>
+    </div>
   </section>
 
   <section id="o-mnie">
-    <div class="about">
-      <div class="avatar" aria-hidden="true">
+    <div class="wrap about">
+      <div class="avatar reveal" aria-hidden="true">
         <svg viewBox="0 0 56 56">
-          <rect x="2" y="2" width="52" height="52" rx="14" fill="var(--accent)"/>
-          <path d="M14 40 L30 24 M30 24 H20 M30 24 V34" stroke="var(--bg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M46 6 L48.5 11.5 L54 14 L48.5 16.5 L46 22 L43.5 16.5 L38 14 L43.5 11.5 Z" fill="var(--spark)"/>
+          <rect x="2" y="2" width="52" height="52" rx="14" fill="#2f4cff"/>
+          <path d="M14 40 L30 24 M30 24 H20 M30 24 V34" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M46 6 L48.5 11.5 L54 14 L48.5 16.5 L46 22 L43.5 16.5 L38 14 L43.5 11.5 Z" fill="#ffb020"/>
         </svg>
       </div>
-      <div>
+      <div class="reveal" style="--d:.1s">
         <div class="eyebrow">O mnie</div>
         <h2>Cześć, jestem Marcin Kubaniak</h2>
         <p>Buduję strony i asystentów AI dla małych firm z Lublina i okolic. Rozmawiasz ze mną, a nie z agencją: ja planuję, ja buduję i ja odbieram telefon, gdy coś trzeba poprawić.</p>
@@ -206,37 +551,139 @@ img{max-width:100%}
     </div>
   </section>
 
-  <div class="contact" id="kontakt">
-    <h2>Porozmawiajmy o Twojej firmie</h2>
-    <p>Zadzwoń, napisz SMS albo wiadomość na WhatsAppie.</p>
-    <div class="lines">
-      <a class="tel" href="tel:+48730043479">Zadzwoń: 730 043 479</a>
-      <a class="mail" href="https://wa.me/48730043479" target="_blank" rel="noopener">WhatsApp</a>
-      <a class="mail" href="sms:+48730043479">Wyślij SMS</a>
-      <a class="mail" href="mailto:kubaniakm@gmail.com">kubaniakm@gmail.com</a>
+  <div class="wrap">
+    <div class="contact reveal" id="kontakt">
+      <h2>Porozmawiajmy o Twojej firmie</h2>
+      <p>Zadzwoń, napisz SMS albo wiadomość na WhatsAppie.</p>
+      <p class="hours"><b>Telefon odbieram:</b> poniedziałek–piątek 9:00–18:00, sobota 9:00–16:00, niedziela nieczynne.</p>
+      <div class="lines">
+        <a class="btn tel" href="tel:+48730043479">Zadzwoń: 730 043 479</a>
+        <a class="btn" href="https://wa.me/48730043479" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="sms:+48730043479">Wyślij SMS</a>
+        <a class="btn mail" href="mailto:kubaniakm@gmail.com">kubaniakm@gmail.com</a>
+      </div>
     </div>
   </div>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>© 2026 Marcin Kubaniak · Prosto z AI · Lublin · NIP 7132890224</span>
+    <span>tel. <a href="tel:+48730043479">730 043 479</a> · <a href="mailto:kubaniakm@gmail.com">kubaniakm@gmail.com</a></span>
+    <span>Telefon: pon.–pt. 9:00–18:00 · sob. 9:00–16:00 · niedziela nieczynne</span>
+  </footer>
+</div>
+
+<nav class="mbar" aria-label="Szybki kontakt">
+  <a class="call" href="tel:+48730043479"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Zadzwoń</a>
+  <a class="wa" href="https://wa.me/48730043479" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+</nav>
+
 <script>
-const A=[
+(function(){
+"use strict";
+var RM=matchMedia("(prefers-reduced-motion: reduce)");
+var reduce=function(){return RM.matches};
+
+/* ---------- scroll reveal ---------- */
+var rev=document.querySelectorAll(".reveal");
+if(!("IntersectionObserver" in window)||reduce()){rev.forEach(function(e){e.classList.add("in")})}
+else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px",threshold:.12});
+  rev.forEach(function(e){io.observe(e)})}
+
+/* ---------- pasek postępu ---------- */
+var pr=document.getElementById("progress"),tick=false;
+function prog(){tick=false;var h=document.documentElement,m=h.scrollHeight-h.clientHeight;pr.style.transform="scaleX("+(m>0?h.scrollTop/m:0)+")"}
+addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});
+
+/* ---------- tilt 3D kart ---------- */
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.querySelectorAll(".svc").forEach(function(c){
+    c.addEventListener("pointermove",function(e){
+      var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.setProperty("--mx",(x*100)+"%");c.style.setProperty("--my",(y*100)+"%");
+      if(!reduce()&&c.classList.contains("in"))c.style.transform="perspective(900px) translateY(-8px) rotateX("+((.5-y)*8).toFixed(2)+"deg) rotateY("+((x-.5)*10).toFixed(2)+"deg)";
+    });
+    c.addEventListener("pointerleave",function(){c.style.transform=""});
+  });
+}
+
+/* ---------- suwak przed i po ---------- */
+var ba=document.getElementById("ba"),rg=document.getElementById("ba-range");
+function setBA(){ba.style.setProperty("--pos",rg.value+"%");rg.setAttribute("aria-valuetext",rg.value+"% starej strony")}
+rg.addEventListener("input",setBA);setBA();
+
+/* ---------- czat ---------- */
+var A=[
  ["Ile kosztuje strzyżenie męskie?","Dzień dobry! Strzyżenie męskie kosztuje 60 zł, z myciem 70 zł. Mam wolny termin jutro o 15:00. Czy mam go zarezerwować?"],
  ["Czy jesteście otwarci w sobotę?","Tak, w soboty pracujemy od 9:00 do 14:00. Najwięcej wolnych miejsc jest rano. Czy mam zarezerwować wizytę?"],
  ["Chcę się umówić na jutro","Jasne! Jutro mam wolne: 11:30, 15:00 i 17:30. Proszę podać godzinę i imię, a przekażę rezerwację do salonu."]
 ];
-const log=document.getElementById("log");
-document.getElementById("qs").addEventListener("click",e=>{
-  const b=e.target.closest("button"); if(!b) return;
-  document.querySelectorAll("#qs button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
-  const [q,a]=A[b.dataset.q];
-  log.innerHTML='<div class="msg c"></div><div class="msg b">…</div>';
-  log.children[0].textContent=q;
-  setTimeout(()=>{log.children[1].textContent=a},matchMedia("(prefers-reduced-motion: reduce)").matches?0:700);
+var log=document.getElementById("log"),typed=document.getElementById("typed"),send=document.getElementById("send"),qs=document.getElementById("qs");
+var run=0,auto=true,chatVisible=true;
+function wait(ms,id){return new Promise(function(ok,no){setTimeout(function(){id===run?ok():no()},ms)})}
+function until(id){return new Promise(function(ok,no){(function chk(){if(id!==run)return no();if(chatVisible&&!document.hidden)return ok();setTimeout(chk,400)})()})}
+function press(i){qs.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",+b.dataset.q===i?"true":"false")})}
+function bubble(cls,html){var d=document.createElement("div");d.className="msg pop "+cls;if(html)d.innerHTML=html;log.appendChild(d);
+  while(log.children.length>8)log.removeChild(log.firstChild);return d}
+function typeInto(el,text,speed,id){var i=0;return new Promise(function(ok,no){(function step(){if(id!==run)return no();i++;el.textContent=text.slice(0,i);if(i<text.length)setTimeout(step,speed);else ok()})()})}
+function exchange(k,id,fast){
+  var q=A[k][0],a=A[k][1],b;press(k);
+  var p=fast?Promise.resolve():until(id).then(function(){typed.classList.add("typing","caret");return typeInto(typed,q,45,id)}).then(function(){return wait(250,id)});
+  return p.then(function(){
+    typed.classList.remove("typing","caret");typed.textContent="Napisz wiadomość…";send.classList.add("go");setTimeout(function(){send.classList.remove("go")},200);
+    var c=bubble("c");c.textContent=q;return wait(450,id)
+  }).then(function(){
+    b=bubble("b",'<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>');b.setAttribute("aria-label","Asystent pisze");return wait(1100,id)
+  }).then(function(){
+    b.removeAttribute("aria-label");b.innerHTML='<span class="sr"></span><span aria-hidden="true" class="caret"></span>';
+    b.firstChild.textContent=a;var v=b.lastChild;
+    return typeInto(v,a,20,id).then(function(){v.classList.remove("caret")})
+  });
+}
+function loop(id){var k=0;
+  (function next(){if(id!==run||!auto)return;
+    exchange(k,id).then(function(){return wait(k===A.length-1?5000:1800,id)}).then(function(){
+      k++;if(k>=A.length){k=0;log.innerHTML=""}next()}).catch(function(){})})();
+}
+qs.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var k=+b.dataset.q;auto=false;var id=++run;press(k);
+  typed.classList.remove("typing","caret");typed.textContent="Napisz wiadomość…";
+  if(reduce()){log.innerHTML="";var c=bubble("c");c.textContent=A[k][0];var d=bubble("b");d.textContent=A[k][1];return}
+  log.innerHTML="";exchange(k,id,true).catch(function(){});
 });
-</script>
+if(!reduce()){
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es){chatVisible=es[0].isIntersecting}).observe(log)}
+  setTimeout(function(){if(!auto)return;var id=++run;log.innerHTML="";loop(id)},2000);
+}
 
-  <footer>
-    <span>© 2026 Marcin Kubaniak · Prosto z AI · Lublin · NIP 7132890224</span>
-    <span>tel. <a href="tel:+48730043479" style="color:inherit">730 043 479</a> · <a href="mailto:kubaniakm@gmail.com" style="color:inherit">kubaniakm@gmail.com</a></span>
-  </footer>
-</div>
+/* ---------- animowane tło hero (lekki canvas) ---------- */
+var cv=document.getElementById("mesh");
+if(cv&&cv.getContext&&"ResizeObserver" in window){
+  var ctx=null,hero=cv.parentElement,W=1,H=1,S=10,bg="#f6f7fb",cols=[],al=.26,on=true,raf=0,last=0;
+  var B=[[.12,.2,.55,0,.00017,.00013],[.88,.18,.5,2,.00012,.00016],[.78,.82,.55,1,.0001,.00012],[.2,.88,.45,3,.00014,.00009],[.55,.5,.38,0,.00009,.00015]];
+  var hex=function(h){h=h.trim().replace("#","");if(h.length===3)h=h.replace(/./g,"$&$&");var n=parseInt(h,16);return[n>>16&255,n>>8&255,n&255]};
+  var theme=function(){var s=getComputedStyle(document.documentElement);bg=s.getPropertyValue("--bg").trim()||bg;al=parseFloat(s.getPropertyValue("--ma"))||.26;
+    cols=["--m1","--m2","--m3","--m4"].map(function(v){return hex(s.getPropertyValue(v)||"#2f4cff")})};
+  var size=function(w,h){W=cv.width=Math.max(8,Math.ceil(w/S));H=cv.height=Math.max(8,Math.ceil(h/S))};
+  var draw=function(t){ctx.globalCompositeOperation="source-over";ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);var m=Math.max(W,H);
+    for(var i=0;i<B.length;i++){var b=B[i],x=(b[0]+.16*Math.sin(t*b[4]+i*1.7))*W,y=(b[1]+.14*Math.cos(t*b[5]+i))*H,r=b[2]*m,c=cols[b[3]];
+      var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,"rgba("+c+","+al+")");g.addColorStop(1,"rgba("+c+",0)");ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}};
+  var frame=function(t){raf=0;if(!on||document.hidden||reduce())return;if(t-last>40){last=t;draw(t)}raf=requestAnimationFrame(frame)};
+  var start=function(){if(!raf&&on&&!document.hidden&&!reduce())raf=requestAnimationFrame(frame)};
+  var init=function(){ctx=cv.getContext("2d",{willReadFrequently:true,alpha:false});theme();
+    /* rozmiar z ResizeObserver: bez wymuszania przeliczenia układu */
+    var first=true;new ResizeObserver(function(es){var r=es[0].contentRect;size(r.width,r.height);draw(last||4000);if(first){first=false;cv.classList.add("on");start()}}).observe(hero);
+    if("IntersectionObserver" in window)new IntersectionObserver(function(es){on=es[0].isIntersecting;on?start():(cancelAnimationFrame(raf),raf=0)}).observe(hero);
+    document.addEventListener("visibilitychange",start);
+    var dm=matchMedia("(prefers-color-scheme: dark)");(dm.addEventListener?dm.addEventListener("change",function(){theme();draw(last||4000)}):0);
+    (RM.addEventListener?RM.addEventListener("change",function(){draw(last||4000);start()}):0);
+  };
+  var go=function(){setTimeout(function(){("requestIdleCallback" in window)?requestIdleCallback(init,{timeout:2000}):init()},800)};
+  document.readyState==="complete"?go():addEventListener("load",go);
+}
+})();
+</script>
 </body>
 </html>
