@@ -306,15 +306,18 @@ section h2{font-size:clamp(1.8rem,4vw,2.9rem);font-weight:800;margin-bottom:16px
 
 /* o mnie */
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:48px;align-items:center}
-.avatar{position:relative;max-width:280px;width:100%;justify-self:center;aspect-ratio:1}
-.avatar::before{content:"";position:absolute;inset:-14%;border-radius:50%;z-index:-1;
-  background:conic-gradient(from 0deg,var(--accent),var(--violet),var(--spark),var(--cyan),var(--accent));filter:blur(40px);opacity:.45}
-.avatar svg{width:100%;height:auto;display:block}
+.avatar{position:relative;max-width:300px;width:100%;justify-self:center;aspect-ratio:1;isolation:isolate}
+/* poświata w kolorach marki: same gradienty, bez filter:blur */
+.avatar::before{content:"";position:absolute;inset:-24%;z-index:-1;pointer-events:none;
+  background:radial-gradient(34% 34% at 36% 36%,rgba(53,82,255,.5),transparent),radial-gradient(30% 30% at 66% 68%,rgba(255,176,32,.3),transparent),radial-gradient(46% 46% at 50% 50%,rgba(123,77,255,.3),transparent)}
+.avatar .ring{display:block;border-radius:50%;padding:5px;background:conic-gradient(from 210deg,#3552ff,#7b4dff,#ffb020,#3552ff)}
+.avatar img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:5px solid var(--bg);object-fit:cover;background:#2a2d35}
+.avatar .tag-me{position:absolute;right:2%;bottom:6%;display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line);color:var(--ink);
+  font:500 .78rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+.avatar .tag-me i{width:8px;height:8px;border-radius:50%;background:var(--spark)}
 @media (prefers-reduced-motion:no-preference){
-  .avatar svg{animation:float 6s ease-in-out infinite}
-  .avatar::before{animation:spin 14s linear infinite}
-  @keyframes float{50%{transform:translateY(-10px) rotate(-2deg)}}
-  @keyframes spin{to{transform:rotate(1turn)}}
+  .avatar::before{animation:glow 7s ease-in-out infinite}
+  @keyframes glow{50%{transform:scale(1.06) rotate(8deg);opacity:.8}}
 }
 .about p{margin:0 0 12px;max-width:60ch}
 
@@ -355,7 +358,7 @@ footer a{color:inherit}
 
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;gap:40px;padding-block:24px 64px}
-  .about{grid-template-columns:1fr;gap:28px}.avatar{max-width:150px;justify-self:start}
+  .about{grid-template-columns:1fr;gap:28px}.avatar{max-width:220px;justify-self:start;margin:12px 0 0 12px}
 }
 @media (max-width:640px){
   .hero .cta .btn.primary{display:none}
@@ -541,12 +544,12 @@ html.still .reveal{opacity:1!important;transform:none!important}
 
   <section id="o-mnie">
     <div class="wrap about">
-      <div class="avatar reveal" aria-hidden="true">
-        <svg viewBox="0 0 56 56">
-          <rect x="2" y="2" width="52" height="52" rx="14" fill="#2f4cff"/>
-          <path d="M14 40 L30 24 M30 24 H20 M30 24 V34" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M46 6 L48.5 11.5 L54 14 L48.5 16.5 L46 22 L43.5 16.5 L38 14 L43.5 11.5 Z" fill="#ffb020"/>
-        </svg>
+      <div class="avatar reveal">
+        <span class="ring"><picture>
+          <source type="image/webp" srcset="assets/marcin-480.webp 480w, assets/marcin-960.webp 960w" sizes="(max-width:900px) 220px, 300px">
+          <img src="assets/marcin-480.jpg" srcset="assets/marcin-480.jpg 480w, assets/marcin-960.jpg 960w" sizes="(max-width:900px) 220px, 300px" width="480" height="480" loading="lazy" decoding="async" alt="Marcin Kubaniak">
+        </picture></span>
+        <span class="tag-me" aria-hidden="true"><i></i>Lublin</span>
       </div>
       <div class="reveal" style="--d:.1s">
         <div class="eyebrow">O mnie</div>
